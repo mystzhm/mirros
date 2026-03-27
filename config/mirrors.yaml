@@ -1,0 +1,593 @@
+# Mirros 镜像规则配置
+# 版本: 2.0
+
+version: "2.0"
+
+# 全局设置
+settings:
+  default_timeout: 30s
+  max_retries: 3
+
+# 镜像规则
+rules:
+  # ═══════════════════════════════════════════════════════════════
+  # Python 生态
+  # ═══════════════════════════════════════════════════════════════
+
+  - name: "PyPI Simple"
+    match:
+      domain: "pypi.org"
+      path_prefix: "/simple"
+    action:
+      type: "domain_replace"
+      target: "pypi.tuna.tsinghua.edu.cn"
+
+  - name: "PyPI JSON API"
+    match:
+      domain: "pypi.org"
+    action:
+      type: "domain_replace"
+      target: "pypi.tuna.tsinghua.edu.cn"
+
+  - name: "Python Hosted Packages"
+    match:
+      domain: "files.pythonhosted.org"
+    action:
+      type: "domain_replace"
+      target: "pypi.tuna.tsinghua.edu.cn/packages"
+
+  - name: "Anaconda Main"
+    match:
+      domain: "repo.anaconda.com"
+      path_prefix: "/pkgs"
+    action:
+      type: "domain_replace"
+      target: "mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs"
+
+  - name: "Anaconda Cloud"
+    match:
+      domain: "conda.anaconda.org"
+    action:
+      type: "domain_replace"
+      target: "mirrors.tuna.tsinghua.edu.cn/anaconda/cloud"
+
+  # ═══════════════════════════════════════════════════════════════
+  # Node.js 生态
+  # ═══════════════════════════════════════════════════════════════
+
+  - name: "NPM Registry"
+    match:
+      domain: "registry.npmjs.org"
+    action:
+      type: "domain_replace"
+      target: "registry.npmmirror.com"
+
+  - name: "Yarn Registry"
+    match:
+      domain: "registry.yarnpkg.com"
+    action:
+      type: "domain_replace"
+      target: "registry.npmmirror.com"
+
+  - name: "Node.js Dist"
+    match:
+      domain: "nodejs.org"
+      path_prefix: "/dist"
+    action:
+      type: "domain_replace"
+      target: "npmmirror.com/mirrors/node"
+
+  - name: "Electron Releases"
+    match:
+      domain: "github.com"
+      path_pattern: "^/electron/electron/releases/download/.*$"
+    action:
+      type: "prefix_proxy"
+      prefix: "https://npmmirror.com/mirrors/electron"
+
+  - name: "Electron Assets"
+    match:
+      domain: "github.com"
+      path_pattern: "^/electron/electron/releases/download/.*$"
+    action:
+      type: "prefix_proxy"
+      prefix: "https://cdn.npmmirror.com/binaries/electron"
+
+  # ═══════════════════════════════════════════════════════════════
+  # Java 生态
+  # ═══════════════════════════════════════════════════════════════
+
+  - name: "Maven Central"
+    match:
+      domain: "repo1.maven.org"
+    action:
+      type: "domain_replace"
+      target: "maven.aliyun.com/repository/central"
+
+  - name: "Maven Google"
+    match:
+      domain: "dl.google.com"
+      path_prefix: "/dl/android/maven2"
+    action:
+      type: "domain_replace"
+      target: "maven.aliyun.com/repository/google"
+
+  - name: "Gradle Distributions"
+    match:
+      domain: "services.gradle.org"
+      path_prefix: "/distributions"
+    action:
+      type: "domain_replace"
+      target: "mirrors.cloud.tencent.com/gradle"
+
+  # ═══════════════════════════════════════════════════════════════
+  # Go 生态
+  # ═══════════════════════════════════════════════════════════════
+
+  - name: "Go Module Proxy"
+    match:
+      domain: "proxy.golang.org"
+    action:
+      type: "domain_replace"
+      target: "goproxy.cn"
+
+  - name: "Go Module Direct"
+    match:
+      domain: "sum.golang.org"
+    action:
+      type: "domain_replace"
+      target: "sum.golang.cn"
+
+  - name: "Go Downloads"
+    match:
+      domain: "golang.org"
+      path_prefix: "/dl"
+    action:
+      type: "domain_replace"
+      target: "golang.google.cn/dl"
+
+  - name: "Go Dev"
+    match:
+      domain: "go.dev"
+      path_prefix: "/dl"
+    action:
+      type: "domain_replace"
+      target: "golang.google.cn/dl"
+
+  # ═══════════════════════════════════════════════════════════════
+  # Rust 生态
+  # ═══════════════════════════════════════════════════════════════
+
+  - name: "Crates.io Index"
+    match:
+      domain: "index.crates.io"
+    action:
+      type: "domain_replace"
+      target: "index.rsproxy.cn"
+
+  - name: "Crates.io API"
+    match:
+      domain: "crates.io"
+      path_prefix: "/api"
+    action:
+      type: "domain_replace"
+      target: "rsproxy.cn/cratesio-api"
+
+  - name: "Static Crates"
+    match:
+      domain: "static.crates.io"
+    action:
+      type: "domain_replace"
+      target: "rsproxy.cn/static-crates"
+
+  - name: "Rustup"
+    match:
+      domain: "static.rust-lang.org"
+    action:
+      type: "domain_replace"
+      target: "rsproxy.cn/rustup"
+
+  # ═══════════════════════════════════════════════════════════════
+  # Ruby 生态
+  # ═══════════════════════════════════════════════════════════════
+
+  - name: "RubyGems API"
+    match:
+      domain: "rubygems.org"
+    action:
+      type: "domain_replace"
+      target: "gems.ruby-china.com"
+
+  - name: "RubyGems Assets"
+    match:
+      domain: "rubygems.org"
+      path_prefix: "/assets"
+    action:
+      type: "domain_replace"
+      target: "gems.ruby-china.com/assets"
+
+  # ═══════════════════════════════════════════════════════════════
+  # PHP 生态
+  # ═══════════════════════════════════════════════════════════════
+
+  - name: "Packagist"
+    match:
+      domain: "repo.packagist.org"
+    action:
+      type: "domain_replace"
+      target: "mirrors.aliyun.com/composer"
+
+  - name: "Composer Packages"
+    match:
+      domain: "packagist.org"
+    action:
+      type: "domain_replace"
+      target: "packagist.phpcomposer.com"
+
+  # ═══════════════════════════════════════════════════════════════
+  # Docker & 容器
+  # ═══════════════════════════════════════════════════════════════
+
+  - name: "Docker Registry"
+    match:
+      domain: "registry-1.docker.io"
+    action:
+      type: "domain_replace"
+      target: "docker.m.daocloud.io"
+
+  - name: "Docker Index"
+    match:
+      domain: "index.docker.io"
+    action:
+      type: "domain_replace"
+      target: "docker.m.daocloud.io"
+
+  - name: "Docker Hub"
+    match:
+      domain: "hub.docker.com"
+    action:
+      type: "domain_replace"
+      target: "docker.mirrors.ustc.edu.cn"
+
+  - name: "GCR (Google Container Registry)"
+    match:
+      domain: "gcr.io"
+    action:
+      type: "domain_replace"
+      target: "gcr.m.daocloud.io"
+
+  - name: "GHCR (GitHub Container Registry)"
+    match:
+      domain: "ghcr.io"
+    action:
+      type: "domain_replace"
+      target: "ghcr.m.daocloud.io"
+
+  - name: "Quay.io"
+    match:
+      domain: "quay.io"
+    action:
+      type: "domain_replace"
+      target: "quay.m.daocloud.io"
+
+  - name: "K8s GCR"
+    match:
+      domain: "k8s.gcr.io"
+    action:
+      type: "domain_replace"
+      target: "k8s-gcr.m.daocloud.io"
+
+  - name: "Registry K8s IO"
+    match:
+      domain: "registry.k8s.io"
+    action:
+      type: "domain_replace"
+      target: "registry.k8s.io.m.daocloud.io"
+
+  # ═══════════════════════════════════════════════════════════════
+  # GitHub
+  # ═══════════════════════════════════════════════════════════════
+
+  - name: "GitHub Releases"
+    match:
+      domain: "github.com"
+      path_pattern: "^/[^/]+/[^/]+/releases/download/.*$"
+    action:
+      type: "prefix_proxy"
+      prefix: "https://ghproxy.com/https://github.com"
+
+  - name: "GitHub Archive"
+    match:
+      domain: "github.com"
+      path_pattern: "^/[^/]+/[^/]+/archive/.*$"
+    action:
+      type: "prefix_proxy"
+      prefix: "https://ghproxy.com/https://github.com"
+
+  - name: "GitHub Raw Files"
+    match:
+      domain: "raw.githubusercontent.com"
+    action:
+      type: "prefix_proxy"
+      prefix: "https://ghproxy.com/https://raw.githubusercontent.com"
+
+  - name: "GitHub Codeload"
+    match:
+      domain: "codeload.github.com"
+    action:
+      type: "prefix_proxy"
+      prefix: "https://ghproxy.com/https://codeload.github.com"
+
+  - name: "GitHub Objects"
+    match:
+      domain: "objects.githubusercontent.com"
+    action:
+      type: "prefix_proxy"
+      prefix: "https://ghproxy.com/https://objects.githubusercontent.com"
+
+  - name: "GitHub Avatars"
+    match:
+      domain: "avatars.githubusercontent.com"
+    action:
+      type: "prefix_proxy"
+      prefix: "https://ghproxy.com/https://avatars.githubusercontent.com"
+
+  # ═══════════════════════════════════════════════════════════════
+  # HuggingFace & AI
+  # ═══════════════════════════════════════════════════════════════
+
+  - name: "HuggingFace Hub"
+    match:
+      domain: "huggingface.co"
+    action:
+      type: "domain_replace"
+      target: "hf-mirror.com"
+
+  - name: "HuggingFace CDN"
+    match:
+      domain: "cdn.huggingface.co"
+    action:
+      type: "domain_replace"
+      target: "hf-mirror.com"
+
+  - name: "HuggingFace Datasets"
+    match:
+      domain: "huggingface.co"
+      path_prefix: "/datasets"
+    action:
+      type: "domain_replace"
+      target: "hf-mirror.com"
+
+  # ═══════════════════════════════════════════════════════════════
+  # Linux 包管理器
+  # ═══════════════════════════════════════════════════════════════
+
+  - name: "Homebrew Bottles"
+    match:
+      domain: "ghcr.io"
+      path_prefix: "/v2/homebrew"
+    action:
+      type: "domain_replace"
+      target: "mirror.nju.edu.cn/homebrew-bottles"
+
+  - name: "Homebrew API"
+    match:
+      domain: "formulae.brew.sh"
+    action:
+      type: "domain_replace"
+      target: "mirror.nju.edu.cn/homebrew"
+
+  - name: "Alpine Packages"
+    match:
+      domain: "dl-cdn.alpinelinux.org"
+    action:
+      type: "domain_replace"
+      target: "mirrors.tuna.tsinghua.edu.cn/alpine"
+
+  - name: "Ubuntu Archive"
+    match:
+      domain: "archive.ubuntu.com"
+    action:
+      type: "domain_replace"
+      target: "mirrors.tuna.tsinghua.edu.cn/ubuntu"
+
+  - name: "Ubuntu Ports"
+    match:
+      domain: "ports.ubuntu.com"
+    action:
+      type: "domain_replace"
+      target: "mirrors.tuna.tsinghua.edu.cn/ubuntu-ports"
+
+  - name: "Debian Archive"
+    match:
+      domain: "deb.debian.org"
+    action:
+      type: "domain_replace"
+      target: "mirrors.tuna.tsinghua.edu.cn/debian"
+
+  - name: "CentOS Vault"
+    match:
+      domain: "vault.centos.org"
+    action:
+      type: "domain_replace"
+      target: "mirrors.tuna.tsinghua.edu.cn/centos-vault"
+
+  - name: "Fedora"
+    match:
+      domain: "download.fedoraproject.org"
+    action:
+      type: "domain_replace"
+      target: "mirrors.tuna.tsinghua.edu.cn/fedora"
+
+  - name: "Arch Linux"
+    match:
+      domain: "geo.mirror.pkgbuild.com"
+    action:
+      type: "domain_replace"
+      target: "mirrors.tuna.tsinghua.edu.cn/archlinux"
+
+  # ═══════════════════════════════════════════════════════════════
+  # 其他开发工具
+  # ═══════════════════════════════════════════════════════════════
+
+  - name: "Flathub"
+    match:
+      domain: "dl.flathub.org"
+    action:
+      type: "domain_replace"
+      target: "mirror.sjtu.edu.cn/flathub"
+
+  - name: "NixOS Cache"
+    match:
+      domain: "cache.nixos.org"
+    action:
+      type: "domain_replace"
+      target: "mirror.sjtu.edu.cn/nix-channels/store"
+
+  - name: "Minikube"
+    match:
+      domain: "storage.googleapis.com"
+      path_prefix: "/minikube"
+    action:
+      type: "domain_replace"
+      target: "mirrors.ustc.edu.cn/minikube"
+
+  - name: "Kubernetes Release"
+    match:
+      domain: "dl.k8s.io"
+    action:
+      type: "domain_replace"
+      target: "mirrors.ustc.edu.cn/kubernetes"
+
+  - name: "Helm Charts"
+    match:
+      domain: "charts.helm.sh"
+    action:
+      type: "domain_replace"
+      target: "mirrors.ustc.edu.cn/helm-charts"
+
+  - name: "Prometheus"
+    match:
+      domain: "github.com"
+      path_pattern: "^/prometheus/prometheus/releases/download/.*$"
+    action:
+      type: "prefix_proxy"
+      prefix: "https://ghproxy.com/https://github.com"
+
+  # ═══════════════════════════════════════════════════════════════
+  # 数据库 & 中间件
+  # ═══════════════════════════════════════════════════════════════
+
+  - name: "MySQL Downloads"
+    match:
+      domain: "cdn.mysql.com"
+    action:
+      type: "domain_replace"
+      target: "mirrors.tuna.tsinghua.edu.cn/mysql/downloads"
+
+  - name: "PostgreSQL"
+    match:
+      domain: "ftp.postgresql.org"
+    action:
+      type: "domain_replace"
+      target: "mirrors.tuna.tsinghua.edu.cn/postgresql"
+
+  - name: "Redis"
+    match:
+      domain: "download.redis.io"
+    action:
+      type: "domain_replace"
+      target: "mirrors.tuna.tsinghua.edu.cn/redis"
+
+  - name: "MongoDB"
+    match:
+      domain: "fastdl.mongodb.org"
+    action:
+      type: "domain_replace"
+      target: "mirrors.tuna.tsinghua.edu.cn/mongodb"
+
+  # ═══════════════════════════════════════════════════════════════
+  # IDE & 编辑器
+  # ═══════════════════════════════════════════════════════════════
+
+  - name: "VSCode"
+    match:
+      domain: "update.code.visualstudio.com"
+    action:
+      type: "domain_replace"
+      target: "mirrors.ustc.edu.cn/vscode"
+
+  - name: "VSCode Extensions"
+    match:
+      domain: "marketplace.visualstudio.com"
+    action:
+      type: "domain_replace"
+      target: "mirrors.ustc.edu.cn/vscode-extensions"
+
+  - name: "JetBrains Plugins"
+    match:
+      domain: "plugins.jetbrains.com"
+    action:
+      type: "domain_replace"
+      target: "mirrors.tuna.tsinghua.edu.cn/jetbrains/plugins"
+
+  # ═══════════════════════════════════════════════════════════════
+  # Flutter & Dart
+  # ═══════════════════════════════════════════════════════════════
+
+  - name: "Flutter SDK"
+    match:
+      domain: "storage.googleapis.com"
+      path_prefix: "/flutter_infra_release"
+    action:
+      type: "domain_replace"
+      target: "storage.flutter-io.cn"
+
+  - name: "Dart Packages"
+    match:
+      domain: "pub.dev"
+    action:
+      type: "domain_replace"
+      target: "pub.flutter-io.cn"
+
+  # ═══════════════════════════════════════════════════════════════
+  # Android 开发
+  # ═══════════════════════════════════════════════════════════════
+
+  - name: "Android SDK"
+    match:
+      domain: "dl.google.com"
+      path_prefix: "/dl/android/repository"
+    action:
+      type: "domain_replace"
+      target: "mirrors.tuna.tsinghua.edu.cn/android/repository"
+
+  - name: "Google Maven"
+    match:
+      domain: "dl.google.com"
+      path_prefix: "/dl/android/maven2"
+    action:
+      type: "domain_replace"
+      target: "maven.aliyun.com/repository/google"
+
+# 白名单域名 (不走代理)
+whitelist:
+  - "localhost"
+  - "127.0.0.1"
+  - "*.local"
+  - "*.cn"
+  - "*.com.cn"
+  - "aliyun.com"
+  - "tencent.com"
+  - "tsinghua.edu.cn"
+  - "ustc.edu.cn"
+  - "nju.edu.cn"
+  - "sjtu.edu.cn"
+  - "npmmirror.com"
+  - "daocloud.io"
+  - "ruby-china.com"
+  - "rsproxy.cn"
+  - "goproxy.cn"
+  - "golang.google.cn"
+  - "hf-mirror.com"
+  - "ghproxy.com"
